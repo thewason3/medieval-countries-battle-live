@@ -1,0 +1,29 @@
+{
+  "name": "medieval-countries-battle-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D Medieval Countries Faction Battle (8 vs 8) for TikTok LIVE with Bear, Giant & T-Rex gift bosses",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5174",
+    "bridge": "tsx server/index.ts",
+    "dev:all": "concurrently \"npm run dev\" \"npm run bridge\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5174"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "three": "^0.170.0",
+    "tiktok-live-connector": "^2.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/three": "^0.170.0",
+    "@types/ws": "^8.5.13",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

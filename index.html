@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>" />
+    <title>Batalla Medieval de Países — TikTok LIVE 8 vs 8</title>
+  </head>
+  <body>
+    <div id="app" class="mode-vertical">
+      <div id="stage-wrapper">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Vertical 9:16 TikTok LIVE HUD -->
+        <div id="hud">
+          <!-- Top Block: Score + Tools + Bando Azul (8 countries) -->
+          <div class="hud-top-stack">
+            <div class="hud-top-bar">
+              <div class="score-pill">
+                <span class="badge-live">● LIVE</span>
+                <span class="blue-score">🔵 <b id="score-north">0</b></span>
+                <span class="sep">—</span>
+                <span class="red-score"><b id="score-south">0</b> 🔴</span>
+                <span class="sep">|</span>
+                <span id="round-label">R1</span>
+              </div>
+              <div class="top-tools">
+                <button id="btn-cam" class="icon-btn" title="Cambiar cámara">🎥</button>
+                <button id="btn-tts" class="icon-btn active" title="Voz TTS Español">🗣️</button>
+                <button id="btn-mute" class="icon-btn" title="Silenciar audio">🔊</button>
+                <button id="btn-sim-toggle" class="icon-btn accent" title="Abrir Simulador & LIVE [Tab]">⚙️ LIVE</button>
+              </div>
+            </div>
+
+            <!-- North Castle (Bando Azul) HP + 8 Country Flags -->
+            <div class="castle-card north">
+              <div class="castle-row">
+                <span class="faction-title blue">🏰 BANDO AZUL <small id="north-units">(0)</small></span>
+                <span id="north-hp-text" class="hp-text">5,000 / 5,000</span>
+              </div>
+              <div class="hp-track"><div id="north-hp-bar" class="hp-fill north"></div></div>
+              <div id="north-flags" class="flags-strip"></div>
+            </div>
+          </div>
+
+          <!-- Center Boss Entry Banner -->
+          <div id="boss-banner" class="boss-banner hidden">
+            <div id="boss-icon" class="boss-icon">🦖</div>
+            <div class="boss-body">
+              <div id="boss-user" class="boss-user">🇻🇪 @carlos_ve</div>
+              <div id="boss-title" class="boss-title">DINOSAURIO T-REX COLOSAL</div>
+            </div>
+          </div>
+
+          <!-- Bottom Block: Bando Rojo (8 countries) + Gift Boss Legend -->
+          <div class="hud-bottom-stack">
+            <div class="castle-card south">
+              <div id="south-flags" class="flags-strip"></div>
+              <div class="hp-track"><div id="south-hp-bar" class="hp-fill south"></div></div>
+              <div class="castle-row">
+                <span class="faction-title red">🏰 BANDO ROJO <small id="south-units">(0)</small></span>
+                <span id="south-hp-text" class="hp-text">5,000 / 5,000</span>
+              </div>
+            </div>
+
+            <div class="gift-legend">
+              <span>💬 País=⚔️</span>
+              <span>❤️=🔥Flechas</span>
+              <span>🌹=🛡️x5</span>
+              <span>🍩=🐻Oso</span>
+              <span>🐕=👹Gigante</span>
+              <span>🦁=🦖T-Rex</span>
+            </div>
+            <div class="controls-hint">
+              Teclas 1-4 Invocar Azul · 5-8 Invocar Rojo · TAB Panel LIVE
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Overlay -->
+        <div id="start-overlay" class="modal-overlay">
+          <div class="modal-card">
+            <div class="modal-kicker">TIKTOK LIVE 8 PAÍSES VS 8 PAÍSES</div>
+            <h1 class="modal-title">BATALLA MEDIEVAL<br />DE PAÍSES</h1>
+            <p class="modal-subtitle">
+              Comenta tu <strong>país</strong> para sacar soldados en tu bando y envía regalos para invocar
+              <strong>Osos Blindados 🐻, Gigantes 👹 y T-Rex 🦖</strong> hasta derribar el castillo enemigo.
+            </p>
+            <label class="bot-checkbox">
+              <input id="start-bot-toggle" type="checkbox" checked />
+              <span>Activar Bot Simulador de TikTok LIVE (Demo automática)</span>
+            </label>
+            <button id="btn-start" class="primary-btn">⚔️ INICIAR BATALLA</button>
+          </div>
+        </div>
+
+        <!-- Round Victory Overlay (Auto-restarts in 7s) -->
+        <div id="victory-overlay" class="modal-overlay hidden">
+          <div class="modal-card">
+            <div id="win-kicker" class="modal-kicker">¡CASTILLO DERRIBADO!</div>
+            <h2 id="win-title" class="modal-title">GANA BANDO AZUL</h2>
+            <p id="win-mvp" class="modal-subtitle">MVP: 🇻🇪 @carlos_ve (2,450 daño)</p>
+            <div id="win-country" class="win-country-badge">🇻🇪 PAÍS LÍDER: VENEZUELA</div>
+            <div id="win-countdown" class="countdown-text">Siguiente ronda en 7s...</div>
+            <button id="btn-next-round" class="primary-btn">⚔️ SIGUIENTE RONDA YA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Simulator & TikTok LIVE Drawer -->
+      <aside id="sim-drawer" class="sim-drawer hidden">
+        <div class="drawer-header">
+          <h3>⚙️ Simulador & TikTok LIVE</h3>
+          <button id="btn-sim-close" class="icon-btn">✕</button>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">Invocar Bando Azul (Teclas 1–4)</div>
+          <div class="sim-grid">
+            <button class="sim-btn blue" data-faction="north" data-action="squad">[1] 🛡️ x5 Azul</button>
+            <button class="sim-btn blue" data-faction="north" data-action="bear">[2] 🐻 Oso Azul</button>
+            <button class="sim-btn blue" data-faction="north" data-action="giant">[3] 👹 Gigante Azul</button>
+            <button class="sim-btn blue" data-faction="north" data-action="trex">[4] 🦖 T-Rex Azul</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">Invocar Bando Rojo (Teclas 5–8)</div>
+          <div class="sim-grid">
+            <button class="sim-btn red" data-faction="south" data-action="squad">[5] 🛡️ x5 Rojo</button>
+            <button class="sim-btn red" data-faction="south" data-action="bear">[6] 🐻 Oso Rojo</button>
+            <button class="sim-btn red" data-faction="south" data-action="giant">[7] 👹 Gigante Rojo</button>
+            <button class="sim-btn red" data-faction="south" data-action="trex">[8] 🦖 T-Rex Rojo</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">Opciones de Batalla</div>
+          <label class="drawer-row">
+            <span>Bot Simulador TikTok</span>
+            <input id="sim-bot-toggle" type="checkbox" checked />
+          </label>
+          <label class="drawer-row">
+            <span>Vida de Castillos</span>
+            <select id="sim-castle-hp">
+              <option value="3000">3,000 HP (Rápida)</option>
+              <option value="5000" selected>5,000 HP (Normal)</option>
+              <option value="10000">10,000 HP (Épica)</option>
+            </select>
+          </label>
+          <button id="btn-force-round" class="mini-btn">↻ Reiniciar Ronda</button>
+        </div>
+
+        <div class="drawer-section">
+          <div class="section-title">Conexión TikTok LIVE</div>
+          <div id="conn-status-pill" class="conn-pill offline">○ Modo Offline / Simulador</div>
+          <div class="conn-block">
+            <button id="btn-conn-offline" class="mini-btn">Offline</button>
+            <button id="btn-conn-tikfinity" class="mini-btn">TikFinity (21213)</button>
+          </div>
+          <div class="conn-direct-box">
+            <input id="input-tiktok-user" type="text" placeholder="@tu_usuario_tiktok" />
+            <input id="input-euler-key" type="password" placeholder="EulerStream API Key (opcional)" />
+            <div class="conn-block">
+              <button id="btn-conn-bridge-direct" class="mini-btn primary">Conectar @Usuario</button>
+              <button id="btn-conn-bridge-tf" class="mini-btn">Bridge → TikFinity</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section log-section">
+          <div class="section-title">Registro de Chat / Regalos</div>
+          <div id="event-log" class="event-log"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

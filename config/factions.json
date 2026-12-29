@@ -1,0 +1,41 @@
+{
+  "likesThreshold": 40,
+  "factions": {
+    "north": {
+      "id": "north",
+      "name": "BANDO AZUL",
+      "colorHex": "#2563eb",
+      "countries": [
+        { "code": "VE", "name": "Venezuela", "flag": "🇻🇪", "color": "#facc15", "keywords": ["venezuela", "vzla", "ve", "🇻🇪"] },
+        { "code": "MX", "name": "México", "flag": "🇲🇽", "color": "#22c55e", "keywords": ["mexico", "méxico", "mex", "mx", "🇲🇽"] },
+        { "code": "PE", "name": "Perú", "flag": "🇵🇪", "color": "#ef4444", "keywords": ["peru", "perú", "pe", "🇵🇪"] },
+        { "code": "EC", "name": "Ecuador", "flag": "🇪🇨", "color": "#eab308", "keywords": ["ecuador", "ec", "🇪🇨"] },
+        { "code": "UY", "name": "Uruguay", "flag": "🇺🇾", "color": "#38bdf8", "keywords": ["uruguay", "uy", "🇺🇾"] },
+        { "code": "DO", "name": "Rep. Dom.", "flag": "🇩🇴", "color": "#60a5fa", "keywords": ["dominicana", "rd", "do", "rep dom", "🇩🇴"] },
+        { "code": "PA", "name": "Panamá", "flag": "🇵🇦", "color": "#f87171", "keywords": ["panama", "panamá", "pa", "🇵🇦"] },
+        { "code": "US", "name": "USA", "flag": "🇺🇸", "color": "#93c5fd", "keywords": ["usa", "eeuu", "estados unidos", "us", "🇺🇸"] }
+      ]
+    },
+    "south": {
+      "id": "south",
+      "name": "BANDO ROJO",
+      "colorHex": "#dc2626",
+      "countries": [
+        { "code": "CO", "name": "Colombia", "flag": "🇨🇴", "color": "#facc15", "keywords": ["colombia", "col", "co", "🇨🇴"] },
+        { "code": "AR", "name": "Argentina", "flag": "🇦🇷", "color": "#38bdf8", "keywords": ["argentina", "arg", "ar", "🇦🇷"] },
+        { "code": "CL", "name": "Chile", "flag": "🇨🇱", "color": "#ef4444", "keywords": ["chile", "cl", "🇨🇱"] },
+        { "code": "ES", "name": "España", "flag": "🇪🇸", "color": "#f97316", "keywords": ["espana", "españa", "es", "🇪🇸"] },
+        { "code": "BO", "name": "Bolivia", "flag": "🇧🇴", "color": "#22c55e", "keywords": ["bolivia", "bo", "🇧🇴"] },
+        { "code": "PY", "name": "Paraguay", "flag": "🇵🇾", "color": "#fb7185", "keywords": ["paraguay", "py", "🇵🇾"] },
+        { "code": "BR", "name": "Brasil", "flag": "🇧🇷", "color": "#4ade80", "keywords": ["brasil", "brazil", "br", "🇧🇷"] },
+        { "code": "GT", "name": "Guatemala", "flag": "🇬🇹", "color": "#7dd3fc", "keywords": ["guatemala", "gt", "🇬🇹"] }
+      ]
+    }
+  },
+  "giftTiers": [
+    { "minCoins": 1, "maxCoins": 9, "action": "squad", "label": "Escuadrón x5 Caballeros" },
+    { "minCoins": 10, "maxCoins": 49, "action": "bear", "label": "Oso de Guerra Blindado" },
+    { "minCoins": 50, "maxCoins": 299, "action": "giant", "label": "Gigante Medieval" },
+    { "minCoins": 300, "maxCoins": 999999, "action": "trex", "label": "Dinosaurio T-Rex Colosal" }
+  ]
+}
